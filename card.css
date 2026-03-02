@@ -1,0 +1,119 @@
+/* Source: https://fonts.google.com/specimen/Macondo */
+@import url('https://fonts.googleapis.com/css2?family=Macondo&display=swap');
+
+/* Reference: https://www.reddit.com/r/DnD/comments/2jwsx2/dnd_and_other_script_font_collection/ */
+/* Source: https://www.dafont.com/dungeon-sn.font */
+@font-face {
+	font-family: "Dungeon";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("dungeon_sn/DUNGRG__.TTF");
+	unicode-range: U+0020, U+0022-007E;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 100vh;
+	background-color: white;
+}
+
+.card {
+	--spacing: 0.5em;
+	--icon-size: 1in;
+	--indent: 1.5em;
+
+	position: relative;
+	width: 5in;
+	height: 3in;
+	margin: auto;
+	padding: var(--spacing);
+	outline: 1px dashed black;
+
+	background-color: white;
+
+	font-size: 10.5pt;
+	font-family: "Macondo", cursive;
+
+	/* for printing */
+	break-inside: avoid;
+	page-break-inside: avoid; /* Fallback for older browsers */
+}
+
+.card > * {
+	position: relative;
+}
+
+.card header {
+	margin-right: calc(var(--icon-size) + var(--spacing));
+	font-family: "Dungeon", serif;
+}
+
+.card aside {
+	position: absolute;
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	text-align: right;
+	font-family: "Dungeon", serif;
+}
+
+.card header aside {
+	top: 0;
+}
+
+.card .icon {
+	width: var(--icon-size);
+	height: var(--icon-size);
+	margin: 0 0 var(--spacing) var(--spacing);
+	border: 0p hidden transparent;
+	float: right;
+}
+
+.card .summary {
+	margin-right: calc(var(--icon-size) + var(--spacing));
+	margin-bottom: var(--spacing);
+	border-bottom: 1px dashed black;
+	padding-left: var(--indent);
+	text-indent: calc(-1 * var(--indent));
+}
+
+.card section {
+	padding-bottom: 1em;
+}
+
+.card section aside {
+	bottom: 0;
+	right: 0;
+	flex-direction: row;
+}
+
+.card footer {
+	position: absolute;
+	bottom: var(--spacing);
+	left: var(--spacing);
+	right: var(--spacing);
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	font-family: "Dungeon", serif;
+}
+
+.card footer > * {
+	margin-right: 1em;
+}
+
+.card footer > :last-child {
+	margin-right: 0;
+}
+
+.card footer aside {
+	bottom: 0;
+}
